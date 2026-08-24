@@ -1,0 +1,24 @@
+services:
+  node_a:
+    build: .
+    container_name: node_a
+    command: python /app/node_a/sender.py
+    networks:
+      - secure_net
+    depends_on:
+      - node_b
+
+  node_b:
+    build: .
+    container_name: node_b
+    command: python /app/node_b/receiver.py
+    volumes:
+      - ./node_b:/app/node_b
+    networks:
+      - secure_net
+    ports:
+      - "5000:5000"
+
+networks:
+  secure_net:
+    driver: bridge
